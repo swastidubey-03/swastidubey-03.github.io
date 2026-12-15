@@ -103,6 +103,7 @@ section{padding:84px 0 0}
 .shots{display:grid;gap:8px;margin:0 0 14px}
 .shots.two{grid-template-columns:1fr 1fr}
 .shots img{width:100%;border-radius:10px;object-fit:cover;cursor:zoom-in;aspect-ratio:3/2}
+.shots.two img:first-child{grid-column:1/-1}
 .shots.tall img{aspect-ratio:4/3;object-position:50% 40%}
 .card a.lnk{display:inline-block;margin-top:10px;font:600 14px var(--sans)}
 .tagnow{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;font:700 11px var(--sans);letter-spacing:.06em;margin-left:8px;vertical-align:middle}
@@ -252,7 +253,7 @@ var NODES = [
  {k:'learn', when:'2023', t:'BITS Pilani', o:'MSc Economics, 2027', p:'Joined BITS Pilani after 95% in Class XII (DPS) and 97.6% in Class X. The place where every path below started.'},
  {k:'comm', when:'Aug 2023 → now', t:'Nirmaan', o:'Volunteer, then Head of Education Development (Mar 2025)', p:'Began as a volunteer on participatory community development.',
   b:['Toilets, water harvesting and sanitation in about 20 villages, on a ₹40 lakh budget','A mental health counselling initiative reaching 150+ people from slums and villages, with 20+ counsellors','7 health camps with free checkups for 200+ people','Now leading 90+ volunteers; 60+ students improved 85% academically in six months'],
-  img:[['img/nirmaan-kites.jpg','Volunteers and children from a Nirmaan education centre on a rooftop, holding kites',1000,750]], cls:''},
+  img:[['img/nirmaan-kites.jpg','Volunteers and children from a Nirmaan education centre on a rooftop, holding kites',1000,750],['img/nirmaan-play.jpg','A smiling girl in the foreground while children play a hand-arch game at a Nirmaan centre',700,933],['img/nirmaan-smiles.jpg','A volunteer surrounded by smiling children with tricolour face paint at a Nirmaan centre',900,675]], cls:'two'},
  {k:'vent', when:'Mar 2024 → Dec 2025', t:'Khageshvara Aviation', o:'Business Development Lead, eVTOL start-up', p:'Pitched to 20+ VC firms and funders.',
   b:['₹96 lakh in government grants and a ₹20 crore round','5,000+ users, 20% lead conversion, 10x LinkedIn growth']},
  {k:'comm', when:'Aug 2024 → May 2025', t:'ANCHOR', o:'Director of Advocacy and Outreach', p:'Campus advocacy for gender and LGBTQ+ rights.',
