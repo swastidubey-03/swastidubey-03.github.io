@@ -69,7 +69,7 @@ h1 em{font-style:normal;color:var(--orange)}
 @media(max-width:720px){.stats .wrap{grid-template-columns:1fr 1fr}}
 
 /* section heads */
-section{padding:84px 0 0}
+section{padding:72px 0 0}
 .sh{max-width:640px;margin:0 0 44px}
 .sh h2{font:700 clamp(30px,4.5vw,44px)/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 12px}
 .sh p{color:var(--mute);margin:0}
@@ -77,7 +77,7 @@ section{padding:84px 0 0}
 /* journey */
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-20px 0 34px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
-.journey{position:relative;padding:10px 0 40px}
+.journey{position:relative;padding:10px 0 0}
 .spine{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
 .spine path{fill:none;stroke-linecap:round}
 .track{stroke:#e3dccb;stroke-width:5}
@@ -88,11 +88,10 @@ section{padding:84px 0 0}
 .pulse{fill:var(--orange);opacity:.35;animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{transform:scale(1);opacity:.5}to{transform:scale(3.2);opacity:0}}
 .node{position:relative;display:flex;margin:0 0 54px}
+.node:last-child{margin-bottom:0}
 .node .card{width:calc(50% - 64px);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px;box-shadow:0 10px 26px rgba(20,56,45,.07);border-top:5px solid var(--kc,var(--green))}
 .node:nth-child(odd) .card{margin-left:auto}
-.dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:4px solid #cfc7b3;z-index:2;transition:background .4s,border-color .4s,transform .4s}
-.dot.on{background:var(--kc);border-color:#fff;box-shadow:0 0 0 4px var(--kc);transform:scale(1.1)}
-.js .node .card{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.js .node .card{opacity:.35;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .node.on .card{opacity:1;transform:none}
 .when{display:inline-block;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--kc);margin:0 0 6px}
 .card h3{font:700 22px/1.2 var(--serif);margin:0 0 2px}
@@ -104,6 +103,11 @@ section{padding:84px 0 0}
 .shots.two{grid-template-columns:1fr 1fr}
 .shots img{width:100%;border-radius:10px;object-fit:cover;cursor:zoom-in;aspect-ratio:3/2}
 .shots.two img:first-child{grid-column:1/-1}
+.shots.wide img{aspect-ratio:auto}
+.shots.pair{grid-template-columns:1fr 1fr}.shots.pair img{aspect-ratio:3/4;object-position:50% 35%}
+.shots.logo{display:block;margin:0 0 10px}.shots.logo img{width:84px;height:84px;aspect-ratio:1;object-fit:contain;cursor:default}
+.node.pride .card{border-top:0;padding-top:30px;position:relative;overflow:hidden}
+.node.pride .card::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#004dff,#750787)}
 .shots.tall img{aspect-ratio:4/3;object-position:50% 40%}
 .card a.lnk{display:inline-block;margin-top:10px;font:600 14px var(--sans)}
 .tagnow{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;padding:1px 10px;font:700 11px var(--sans);letter-spacing:.06em;margin-left:8px;vertical-align:middle}
@@ -112,8 +116,26 @@ section{padding:84px 0 0}
   .shots.two{grid-template-columns:1fr 1fr}
 }
 
+/* skills */
+.skills{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 10px 26px rgba(20,56,45,.07)}
+.panel h3{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.group{margin:0 0 16px}.group:last-child{margin:0}
+.group h4{font:600 14px var(--sans);margin:0 0 8px;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--acc2,#e8f1ed);color:var(--deep);border-radius:99px;padding:5px 13px;font:500 14px var(--sans);transition:transform .2s,background .2s}
+.chips span:hover{transform:translateY(-2px);background:#d3e8de}
+.proof{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.proof li{display:flex;gap:12px;align-items:baseline;font-size:15px;margin:0}
+.proof b{flex:none;min-width:64px;font:700 22px var(--serif);color:var(--orange)}
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:860px){.ach{grid-template-columns:1fr 1fr}}@media(max-width:540px){.ach{grid-template-columns:1fr}}
+.ach div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:16px 18px;box-shadow:0 8px 20px rgba(20,56,45,.06)}
+.ach b{display:block;font:700 18px/1.25 var(--serif);margin:0 0 4px}
+.ach span{font-size:14px;color:var(--mute)}
 /* project */
-.proj{background:var(--deep);color:#fff;border-radius:26px;padding:clamp(24px,4vw,46px);margin-top:84px}
+.proj{background:var(--deep);color:#fff;border-radius:26px;padding:clamp(24px,4vw,46px);margin-top:20px}
 .proj h2{font:700 clamp(28px,4.2vw,40px)/1.1 var(--serif);margin:0 0 12px}
 .proj .tags span{display:inline-block;font:600 12px var(--sans);letter-spacing:.06em;background:rgba(255,255,255,.12);padding:3px 11px;border-radius:99px;margin:0 6px 12px 0}
 .proj p{color:#d5e6de;max-width:62ch}
@@ -144,11 +166,11 @@ section{padding:84px 0 0}
 @media(max-width:760px){.write{grid-template-columns:1fr}}
 
 /* contact */
-.contact{margin:84px 0 0;background:linear-gradient(135deg,#f6dcc4,#cfe8dc);border-radius:26px;padding:clamp(28px,5vw,54px);text-align:center}
+.contact{margin:56px 0 0;background:linear-gradient(135deg,#f6dcc4,#cfe8dc);border-radius:26px;padding:clamp(28px,5vw,54px);text-align:center}
 .contact h2{font:700 clamp(28px,4.4vw,42px)/1.15 var(--serif);margin:0 0 10px}
 .contact p{margin:0 auto 20px;max-width:46ch;color:#2b3b34}
 .contact .btns{justify-content:center}
-footer{padding:36px 0 60px;text-align:center;font-size:14px;color:var(--mute)}
+footer{padding:22px 0 26px;text-align:center;font-size:14px;color:var(--mute)}
 
 /* lightbox */
 .lb{position:fixed;inset:0;background:rgba(10,20,16,.9);display:none;align-items:center;justify-content:center;z-index:200;padding:24px;cursor:zoom-out}
@@ -166,7 +188,7 @@ footer{padding:36px 0 60px;text-align:center;font-size:14px;color:var(--mute)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a class="logo" href="#top">Swasti Dubey</a>
-  <nav aria-label="Sections"><a href="#journey-h">Journey</a><a href="#project">Prototype</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#journey-h">Journey</a><a href="#skills">Skills</a><a href="#project">Prototype</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="main">
@@ -198,6 +220,35 @@ footer{padding:36px 0 60px;text-align:center;font-size:14px;color:var(--mute)}
   <div class="sh"><h2>The path so far</h2><p>From a village sanitation drive to a Hult Prize stage in London. Scroll and follow the line.</p></div>
   <div class="legend" aria-hidden="true"><span><i style="background:var(--green)"></i>Learning</span><span><i style="background:var(--rose)"></i>Community</span><span><i style="background:var(--orange)"></i>Ventures</span><span><i style="background:var(--blue)"></i>Work</span><span><i style="background:var(--gold)"></i>Recognition</span></div>
   <div class="journey" id="journey"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="sh"><h2>Skills and achievements</h2><p>What I work with, what I've done with it, and recognition along the way.</p></div>
+  <div class="skills">
+    <div class="panel">
+      <h3>Technical skills</h3>
+      <div class="group"><h4>AI and data</h4><div class="chips"><span>Python</span><span>SQL</span><span>Prompt engineering</span><span>LLM APIs</span><span>LLM evals</span><span>Agentic AI</span><span>Tableau</span><span>Advanced Excel</span></div></div>
+      <div class="group"><h4>Product and growth</h4><div class="chips"><span>AI-native product building</span><span>Growth analytics</span><span>Market research</span><span>Cross-functional execution</span></div></div>
+      <div class="group"><h4>Finance and economics</h4><div class="chips"><span>Financial modelling</span><span>Business analysis and valuation</span><span>Risk and derivatives</span><span>Security analysis</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>Put to work</h3>
+      <ul class="proof">
+        <li><b>60%</b>time and cost saved in content analysis, with the first LLM agent at Pocket FM</li>
+        <li><b>3L+</b>US-ready target shows found by an agent scoring 20+ Korean and Chinese platforms</li>
+        <li><b>55%</b>team efficiency gain from an agentic recommendation engine at Hyphen SCS</li>
+        <li><b>40%</b>higher worker response rates from Dihadi's WhatsApp and voice agents</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ach">
+    <div><b>EF Hult Prize '26 Top 8</b><span>Of 18,000+ startups. 100% Hult master's scholarship and a month-long London accelerator.</span></div>
+    <div><b>HPAIR Asia delegate</b><span>Harvard College conference, Jan 2026. Top 1% of applicants (500 of 50,000+).</span></div>
+    <div><b>McKinsey Forward</b><span>2026 cohort learner.</span></div>
+    <div><b>Young Minds Fellowship</b><span>By Accel Partners, plus ₹30L in grants raised for Dihadi including Genesis EiR (FIED, IIM Kashipur).</span></div>
+    <div><b>The Hindu BusinessLine</b><span>Co-authored opinion on gendered inequalities in platform work, 18 Aug 2026.</span></div>
+    <div><b>Hiroshima University</b><span>Social Entrepreneurship course, building impact models with peers from 4 countries.</span></div>
+  </div>
 </div></section>
 
 <div class="wrap" id="project"><div class="proj">
@@ -250,13 +301,14 @@ var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- journey data ---------- */
 var KINDS = {learn:'var(--green)', comm:'var(--rose)', vent:'var(--orange)', work:'var(--blue)', honor:'var(--gold)'};
 var NODES = [
- {k:'learn', when:'2023', t:'BITS Pilani', o:'MSc Economics, 2027', p:'Joined BITS Pilani after 95% in Class XII (DPS) and 97.6% in Class X. The place where every path below started.'},
+ {k:'learn', when:'2023', t:'BITS Pilani', o:'MSc Economics, 2027', p:'Joined BITS Pilani after 95% in Class XII (DPS) and 97.6% in Class X. The place where every path below started.', img:[['img/bits-logo.png','BITS Pilani logo',240,240]], cls:'logo'},
  {k:'comm', when:'Aug 2023 → now', t:'Nirmaan', o:'Volunteer, then Head of Education Development (Mar 2025)', p:'Began as a volunteer on participatory community development.',
   b:['Toilets, water harvesting and sanitation in about 20 villages, on a ₹40 lakh budget','A mental health counselling initiative reaching 150+ people from slums and villages, with 20+ counsellors','7 health camps with free checkups for 200+ people','Now leading 90+ volunteers; 60+ students improved 85% academically in six months'],
   img:[['img/nirmaan-kites.jpg','Volunteers and children from a Nirmaan education centre on a rooftop, holding kites',1000,750],['img/nirmaan-play.jpg','A smiling girl in the foreground while children play a hand-arch game at a Nirmaan centre',700,933],['img/nirmaan-smiles.jpg','A volunteer surrounded by smiling children with tricolour face paint at a Nirmaan centre',900,675]], cls:'two'},
  {k:'vent', when:'Mar 2024 → Dec 2025', t:'Khageshvara Aviation', o:'Business Development Lead, eVTOL start-up', p:'Pitched to 20+ VC firms and funders.',
-  b:['₹96 lakh in government grants and a ₹20 crore round','5,000+ users, 20% lead conversion, 10x LinkedIn growth']},
- {k:'comm', when:'Aug 2024 → May 2025', t:'ANCHOR', o:'Director of Advocacy and Outreach', p:'Campus advocacy for gender and LGBTQ+ rights.',
+  b:['₹96 lakh in government grants and a ₹20 crore round','5,000+ users, 20% lead conversion, 10x LinkedIn growth'],
+  img:[['img/khageshvara-team.jpg','The Khageshvara Aviation Technology founding team standing around a screen showing the K.A.T logo',900,424]], cls:'wide'},
+ {k:'comm', pride:true, when:'Aug 2024 → May 2025', t:'ANCHOR \ud83c\udff3\ufe0f\u200d\ud83c\udf08', o:'Director of Advocacy and Outreach', p:'Campus advocacy for gender and LGBTQ+ rights, with Pride at the centre.',
   b:['Led the Pride March at Oasis’24, reaching 5,000+ students','Hosted a keynote and panel for 200+ attendees']},
  {k:'vent', when:'Apr 2025 → now', t:'PIEDS, BITS Pilani', o:'President of the incubator student team', p:'Run a 30-member team supporting 100+ start-ups.',
   b:['Evaluated 600+ start-ups for IGNITE’25 with 70+ VCs and mentors','Raised ₹3L profit in 2 days at APOGEE 2025']},
@@ -264,7 +316,7 @@ var NODES = [
   b:['Sourced 300+ early-stage start-ups, profiled 50+ founders, built the 15-start-up DeepSpark cohort','Built an agentic AI recommendation engine on 10K+ warehouse data points']},
  {k:'vent', when:'Sep 2025 → Oct 2026', t:'Dihadi', o:'CEO and Co-founder (now stepped back, still involved)', p:'A WhatsApp and voice platform that matches daily-wage workers to jobs, no smartphone app needed.',
   b:['15K workers signed up in the pilot (60% via WhatsApp) and ₹5L revenue in a month','Scaled to 30K active workers in 3 states, jobs filled in 1 to 12 hours','Raised ₹30L in grants; Young Minds Fellowship by Accel','WhatsApp and voice AI agents lifted response rates 40%'],
-  img:[['img/dihadi-stall.jpg','A Dihadi sign-up stall at a labour chowk with workers gathered around',700,933]], cls:'tall', link:['https://www.dihadi.co.in','Visit dihadi.co.in']},
+  img:[['img/dihadi-stall.jpg','A Dihadi sign-up stall at a labour chowk with workers gathered around',700,933],['img/dihadi-chowk.jpg','A founder taking details from daily-wage workers at the Dihadi stall under a shady tree',700,933]], cls:'pair', link:['https://www.dihadi.co.in','Visit dihadi.co.in']},
  {k:'comm', when:'Sep 2025 → now', t:'NationBuilding Impact Chapter', o:'Founding Coordinator, BITS Pilani', p:'Student-led social consulting on local challenges around Pilani.',
   b:['Led Project Rozgaar with a 15-member team, improving employment opportunities for 200+ village residents','Delivered 2 social consulting reports to the administration in month one']},
  {k:'honor', when:'Jan 2026', t:'HPAIR Asia Conference', o:'Delegate, Harvard College', p:'Selected in the top 1% of applicants (500 of 50,000+), representing BITS Pilani and India.'},
@@ -273,14 +325,14 @@ var NODES = [
  {k:'work', when:'Aug 2026 → now', t:'Pocket FM', o:'Growth Intern', p:'Growth for a global audio entertainment company.',
   b:['Launched the 0-to-1 AI-native crime-thriller content pipeline for the US market: 1000+ titles','Built the team’s first LLM agent, saving 60% of time and cost in content analysis','Aligned 10 cross-functional teams, cutting turnaround 15%']},
  {k:'honor', when:'18 Aug 2026', t:'Published in The Hindu BusinessLine', o:'“Invisible Labour, Visible Inequities”', p:'Co-authored on gendered inequalities in platform work.', link:['https://www.thehindubusinessline.com/opinion/invisible-labour-visible-inequities/article71360572.ece','Read the article']},
- {k:'vent', when:'Now', t:'Consent That Speaks', o:'Open-source prototype', now:true, p:'Voice-first consent for health data, built for communities that forms and apps don’t reach.', link:['#project','See the prototype']}
+ {k:'vent', when:'Dec 2026', t:'Consent That Speaks', o:'Open-source prototype', now:true, p:'Voice-first consent for health data, built for communities that forms and apps don’t reach.', link:['#project','See the prototype']}
 ];
 var J = document.getElementById('journey');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var html = '<svg class="spine" aria-hidden="true"><defs><linearGradient id="grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f4a"/><stop offset=".6" stop-color="#e8702a"/><stop offset="1" stop-color="#c99a2e"/></linearGradient></defs><path class="track"/><path class="flow"/><path class="draw"/><circle class="pulse" r="9"/><circle class="trav" r="9"/></svg>';
 NODES.forEach(function(n,i){
   var imgs = (n.img||[]).map(function(m){return '<img src="'+m[0]+'" alt="'+esc(m[1])+'" width="'+m[2]+'" height="'+m[3]+'" loading="lazy" decoding="async" data-zoom>'}).join('');
-  html += '<div class="node" style="--kc:'+KINDS[n.k]+'"><span class="dot"></span><article class="card">'
+  html += '<div class="node'+(n.pride?' pride':'')+'" style="--kc:'+KINDS[n.k]+'"><article class="card">'
     + (imgs ? '<div class="shots '+(n.cls||'')+'">'+imgs+'</div>' : '')
     + '<span class="when">'+esc(n.when)+'</span>'+(n.now?'<span class="tagnow">NOW</span>':'')
     + '<h3>'+esc(n.t)+'</h3><p class="org">'+esc(n.o)+'</p>'
@@ -293,7 +345,7 @@ J.innerHTML = html;
 
 var svg = J.querySelector('.spine'), track = svg.querySelector('.track'), flow = svg.querySelector('.flow'), draw = svg.querySelector('.draw'),
     trav = svg.querySelector('.trav'), pulse = svg.querySelector('.pulse');
-var nodeEls = [].slice.call(J.querySelectorAll('.node')), dots = [].slice.call(J.querySelectorAll('.dot'));
+var nodeEls = [].slice.call(J.querySelectorAll('.node'));
 var pts = [], samples = [], total = 0, STEP = 6;
 
 function layout(){
@@ -304,7 +356,6 @@ function layout(){
   pts = nodeEls.map(function(n,i){
     var y = n.offsetTop + 36, x = cx + (i % 2 ? 1 : -1) * amp;
     if (!wide) x = cx + (i % 2 ? 1 : -1) * amp;
-    dots[i].style.left = x+'px'; dots[i].style.top = y+'px';
     return [x,y,i];
   });
   var d = 'M '+cx+' 0', prev = [cx,0];
@@ -334,13 +385,15 @@ function update(){
   trav.setAttribute('cx', p.x); trav.setAttribute('cy', p.y); pulse.setAttribute('cx', p.x); pulse.setAttribute('cy', p.y);
   nodeEls.forEach(function(n,i){
     var on = reduce || pts[i][1] <= target + 30;
-    n.classList.toggle('on', on); dots[i].classList.toggle('on', on);
+    n.classList.toggle('on', on);
   });
 }
 addEventListener('scroll', update, {passive:true});
 addEventListener('resize', layout);
 addEventListener('load', layout);
 if (window.ResizeObserver) new ResizeObserver(layout).observe(J);
+[].forEach.call(J.querySelectorAll('img'), function(im){ im.addEventListener('load', layout); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 layout();
 
 /* ---------- stat counters ---------- */
