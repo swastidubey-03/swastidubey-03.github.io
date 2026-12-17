@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -253,23 +253,23 @@ footer{padding:22px 0 26px;text-align:center;font-size:14px;color:var(--mute)}
 
 <div class="wrap" id="project"><div class="proj">
   <div class="tags"><span>Working prototype</span><span>Open source</span><span>Synthetic data only</span></div>
-  <h2>Consent That Speaks</h2>
-  <p>Health data is often collected from people who can't read a consent form or use an app. This prototype asks for consent on a basic phone keypad, in plain language, and lets people change their mind any time. A community council decides who may use the data, and every decision goes on a public, tamper-evident ledger.</p>
+  <h2>Our Voices, Our Terms <span style="font-weight:400;font-size:.6em;opacity:.7">(prototype: Consent That Speaks)</span></h2>
+  <p>One person's yes can't speak for a community that carries the stigma if mental health data leaks. This prototype gives each person one question on a basic phone keypad: let the council decide, or never use my data beyond my care. A community council then decides every request (yes, no, or yes on its terms), and every decision goes on a public, tamper-evident log.</p>
   <ol class="how">
-    <li><b>Ask</b>Four separate yes/no choices by keypad, in English or Nigerian Pidgin (draft).</li>
+    <li><b>Ask</b>One question by keypad a day after care, for adults only, in English or Nigerian Pidgin (draft).</li>
     <li><b>Check</b>A teach-back question. Fail twice and nothing is saved; a health worker visits.</li>
-    <li><b>Decide</b>A seven-seat council votes. Code enforces the rules: minimum group size, red-line uses, a benefit floor.</li>
-    <li><b>Prove</b>A hash-chained ledger anyone can verify. Withdrawals are honoured and recipients flagged.</li>
+    <li><b>Decide</b>A seven-seat council can refuse or set terms. Code enforces the rules: minimum group size, red-line uses, licences that expire, a fund for commercial use.</li>
+    <li><b>Prove</b>A hash-chained public log anyone can verify and hear on the call. Withdrawals stop all future use and recipients must retrain.</li>
   </ol>
   <div class="tabs" role="tablist" aria-label="Prototype screenshots">
     <button role="tab" aria-selected="true" data-i="0">Phone line</button>
     <button role="tab" aria-selected="false" data-i="1">Council</button>
     <button role="tab" aria-selected="false" data-i="2">Open ledger</button>
   </div>
-  <div class="frame"><div class="chrome"><i></i><i></i><i></i></div><img id="demoimg" src="img/demo-phone.jpg" width="1000" height="727" alt="Prototype phone line: a keypad and a call transcript asking for consent in plain language" data-zoom></div>
+  <div class="frame"><div class="chrome"><i></i><i></i><i></i></div><img id="demoimg" src="img/demo-phone.jpg" width="1000" height="740" alt="Prototype phone line: a keypad and a call transcript asking one consent question in plain language" data-zoom></div>
   <p class="cap" id="democap" aria-live="polite"></p>
   <div class="btns"><a class="btn pri" href="https://swastidubey-03.github.io/consent-that-speaks/">Open the live demo</a><a class="btn sec" href="https://github.com/swastidubey-03/consent-that-speaks">Read the code</a></div>
-  <p class="honest">Honest status: every person in the demo is synthetic, there is no real phone line yet, and no real community has used it. The rules, ledger and call flow are real code with 19 automated tests. Built with AI assistance. The Pidgin text needs native-speaker review.</p>
+  <p class="honest">Honest status: every person in the demo is synthetic, there is no real phone line yet, and no real community has used it. The rules, ledger and call flow are real code with 25 automated tests. Built with AI assistance. The Pidgin text needs native-speaker review.</p>
 </div></div>
 
 <section id="writing"><div class="wrap">
@@ -325,7 +325,7 @@ var NODES = [
  {k:'work', when:'Aug 2026 → now', t:'Pocket FM', o:'Growth Intern', p:'Growth for a global audio entertainment company.',
   b:['Launched the 0-to-1 AI-native crime-thriller content pipeline for the US market: 1000+ titles','Built the team’s first LLM agent, saving 60% of time and cost in content analysis','Aligned 10 cross-functional teams, cutting turnaround 15%']},
  {k:'honor', when:'18 Aug 2026', t:'Published in The Hindu BusinessLine', o:'“Invisible Labour, Visible Inequities”', p:'Co-authored on gendered inequalities in platform work.', link:['https://www.thehindubusinessline.com/opinion/invisible-labour-visible-inequities/article71360572.ece','Read the article']},
- {k:'vent', when:'Dec 2026', t:'Consent That Speaks', o:'Open-source prototype', now:true, p:'Voice-first consent for health data, built for communities that forms and apps don’t reach.', link:['#project','See the prototype']}
+ {k:'vent', when:'Dec 2026', t:'Our Voices, Our Terms', o:'Open-source prototype', now:true, p:'Community control of mental health data: a one-question voice call and a council that can refuse or set terms.', link:['#project','See the prototype']}
 ];
 var J = document.getElementById('journey');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -410,9 +410,9 @@ var cio = new IntersectionObserver(function(es){
 
 /* ---------- prototype screenshots ---------- */
 var SHOTS = [
- ['img/demo-phone.jpg',1000,727,'Prototype phone line: a keypad and a call transcript asking for consent in plain language','The call. Digits are the only input, so it works on any basic phone. Each of the four uses (care, research, AI training, outside sharing) is its own yes or no.'],
- ['img/demo-council.jpg',1000,982,'Prototype council screen: one request passes the policy check, another fails because its benefit share is below 10 percent','The council. A request offering 5% to the community fails the policy check before anyone votes. One that passes still needs 5 of 7 votes including a lived-experience member.'],
- ['img/demo-ledger.jpg',1000,745,'Prototype ledger screen: a verified hash chain of 307 entries listing consents, votes and releases','The ledger. Every consent, vote and release is chained by SHA-256. Edit one entry and the chain breaks, visibly. It holds pseudonymous codes, never names or health content.']
+ ['img/demo-phone.jpg',1000,740,'Prototype phone line: a keypad and a call transcript asking one consent question in plain language','The call. Digits are the only input, so it works on any basic phone. One question: let the council decide, or never use my data beyond my care. Saying no never changes care.'],
+ ['img/demo-council.jpg',1000,945,'Prototype council screen: one request is approved with terms, another fails because its benefit share is below 10 percent, a third because its licence has no end date','The council. Rules run before anyone votes: a licence with no end date or a 5% community share fails. A request that passes still needs a council majority including a lived-experience member, and the council can add terms.'],
+ ['img/demo-ledger.jpg',1000,745,'Prototype ledger screen: a verified hash chain listing choices, votes and releases','The ledger. Every choice, vote and release is chained by SHA-256. Edit one entry and the chain breaks, visibly. It holds pseudonymous codes, never names or health content.']
 ];
 var timg = document.getElementById('demoimg'), tcap = document.getElementById('democap');
 function showShot(i){
